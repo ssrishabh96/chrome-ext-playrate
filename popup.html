@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=320">
+  <title>PlayRate</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 320px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0f0f0f;
+      color: #e8e8e8;
+      overflow: hidden;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid #222;
+    }
+    .header img { width: 28px; height: 28px; }
+    .header h1 { font-size: 16px; font-weight: 700; color: #fff; }
+    .header .site {
+      margin-left: auto;
+      font-size: 11px;
+      color: #888;
+      max-width: 120px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .speed-display {
+      text-align: center;
+      padding: 24px 16px 12px;
+    }
+    .speed-value {
+      font-size: 52px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -2px;
+      line-height: 1;
+    }
+    .speed-value .unit {
+      font-size: 24px;
+      font-weight: 600;
+      color: #666;
+      margin-left: 2px;
+    }
+    .speed-label {
+      font-size: 12px;
+      color: #666;
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .slider-wrap {
+      padding: 8px 20px 16px;
+    }
+    .slider-wrap input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, #333 0%, #6c5ce7 50%, #fd79a8 100%);
+      outline: none;
+      cursor: pointer;
+    }
+    .slider-wrap input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid #6c5ce7;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(108, 92, 231, 0.4);
+    }
+    .range-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      color: #555;
+      margin-top: 6px;
+    }
+
+    .presets {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      padding: 0 16px 16px;
+    }
+    .preset-btn {
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      color: #ccc;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 8px 0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .preset-btn:hover { background: #252525; border-color: #6c5ce7; color: #fff; }
+    .preset-btn.active {
+      background: #6c5ce7;
+      border-color: #6c5ce7;
+      color: #fff;
+    }
+
+    .controls {
+      display: flex;
+      gap: 8px;
+      padding: 0 16px 16px;
+    }
+    .ctrl-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      color: #ccc;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .ctrl-btn:hover { background: #252525; color: #fff; }
+    .ctrl-btn svg { width: 16px; height: 16px; fill: currentColor; }
+
+    .info {
+      padding: 10px 16px 14px;
+      border-top: 1px solid #1a1a1a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .media-count {
+      font-size: 11px;
+      color: #666;
+    }
+    .media-count span { color: #6c5ce7; font-weight: 700; }
+    .shortcuts-hint {
+      font-size: 10px;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="icons/icon48.png" alt="PlayRate">
+    <h1>PlayRate</h1>
+    <span class="site" id="siteHost">—</span>
+  </div>
+
+  <div class="speed-display">
+    <div class="speed-value"><span id="speedNum">1.00</span><span class="unit">×</span></div>
+    <div class="speed-label">Playback Speed</div>
+  </div>
+
+  <div class="slider-wrap">
+    <input type="range" id="speedSlider" min="0.25" max="4" step="0.25" value="1">
+    <div class="range-labels"><span>0.25×</span><span>1×</span><span>2×</span><span>4×</span></div>
+  </div>
+
+  <div class="presets">
+    <button class="preset-btn" data-speed="0.5">0.5×</button>
+    <button class="preset-btn active" data-speed="1">1×</button>
+    <button class="preset-btn" data-speed="1.5">1.5×</button>
+    <button class="preset-btn" data-speed="2">2×</button>
+    <button class="preset-btn" data-speed="0.75">0.75×</button>
+    <button class="preset-btn" data-speed="1.25">1.25×</button>
+    <button class="preset-btn" data-speed="1.75">1.75×</button>
+    <button class="preset-btn" data-speed="3">3×</button>
+  </div>
+
+  <div class="controls">
+    <button class="ctrl-btn" id="btnSlower">
+      <svg viewBox="0 0 24 24"><path d="M19 13H5v-2h14v2z"/></svg>
+      Slower
+    </button>
+    <button class="ctrl-btn" id="btnReset">
+      <svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+      Reset
+    </button>
+    <button class="ctrl-btn" id="btnFaster">
+      <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+      Faster
+    </button>
+  </div>
+
+  <div class="info">
+    <div class="media-count"><span id="mediaNum">0</span> media element(s)</div>
+    <div class="shortcuts-hint">S/D/R keys • Alt+,/.//</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
